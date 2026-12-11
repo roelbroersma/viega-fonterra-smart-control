@@ -64,11 +64,15 @@ entities:
 
 Kopieer de kaart voor elke ruimte en vervang de titel en de klimaatentiteit.
 
+Elke ruimte waarvoor Fonterra een kamertemperatuur doorgeeft, krijgt één aparte sensor, bijvoorbeeld **Badkamer kamertemperatuur**. Gebruik die direct voor statistieken en automatiseringen, zonder extra Modbus-instellingen. De gewenste temperatuur stel je in via de thermostaat.
+
 ### Je eigen temperatuursensor
 
 1. Zet de ruimte in Fonterra op **Extern gemeten**. Dit kan met de [Connected Upgrade](https://www.gigaweb.nl/fonterra-smart-control-upgrade/).
 2. Vink **Connect Upgrade geïnstalleerd** aan onder **Configureren** in Home Assistant en sla op.
 3. Open de verdeler via **Instellingen > Apparaten & diensten > Viega Fonterra Smart**. De invoer **Badkamer externe temperatuurinvoer** is direct beschikbaar. Elke ontdekte ruimte krijgt een eigen invoer.
+
+Kies je eigen externe sensor als bron voor de automatisering. Zo stuur je de temperatuur die Fonterra zelf meldt niet terug.
 
 Test de invoer met een actuele meting. Gebruik daarna de actie **Getal instellen** in een automatisering. Dit voorbeeld stuurt een nieuwe temperatuurwaarde in °C wanneer de sensorwaarde verandert en bij het starten van Home Assistant. Vervang de twee entiteits-ID's door die van jouw installatie.
 
@@ -174,11 +178,15 @@ entities:
 
 Duplicate the card for each room and change its title and climate entity.
 
+Each room with a temperature reading from Fonterra gets its own sensor, for example **Bathroom temperature**. Use it for statistics and automations without any extra Modbus configuration. Set the target temperature on the thermostat.
+
 ### Using your own temperature sensor
 
 1. Set the room to **External measured** in Fonterra. This option is available with the [Connected Upgrade](https://www.gigaweb.nl/fonterra-smart-control-upgrade/).
 2. Under **Configure** in Home Assistant, tick **Connect Upgrade installed** and save.
 3. Open the controller under **Settings > Devices & services > Viega Fonterra Smart**. **Bathroom external temperature input** is ready to use. Each discovered room has its own input.
+
+Choose your own external sensor as the source for the automation to avoid sending Fonterra’s reading back to the controller.
 
 Test the input with a current reading, then use **Set value** in an automation. This example sends a temperature reading in °C when the sensor value changes and when Home Assistant starts. Replace both entity IDs with your own.
 
@@ -284,11 +292,15 @@ entities:
 
 Kopieren Sie die Karte für jeden Raum und ändern Sie den Titel und die Klimaentität.
 
+Für jeden Raum, für den Fonterra eine gemessene Temperatur meldet, gibt es einen eigenen Sensor, zum Beispiel **Badezimmer Raumtemperatur**. Sie können ihn ohne zusätzliche Modbus-Konfiguration für Statistiken und Automationen nutzen. Die Solltemperatur stellen Sie am Thermostat ein.
+
 ### Eigenen Temperatursensor verwenden
 
 1. Stellen Sie die Temperaturquelle des Raums in Fonterra auf **Extern gemessen**. Diese Option ist mit dem [Connected Upgrade](https://www.gigaweb.nl/fonterra-smart-control-upgrade/) verfügbar.
 2. Aktivieren Sie in Home Assistant unter **Konfigurieren** die Option **Connect Upgrade installiert** und speichern Sie.
 3. Öffnen Sie den Verteiler unter **Einstellungen > Geräte & Dienste > Viega Fonterra Smart**. **Badezimmer externe Temperatureingabe** ist sofort verfügbar. Jeder erkannte Raum erhält eine eigene Eingabe.
+
+Wählen Sie Ihren eigenen externen Sensor als Quelle für die Automation. So senden Sie den von Fonterra gemeldeten Wert nicht an den Verteiler zurück.
 
 Testen Sie die Eingabe mit einem aktuellen Messwert und verwenden Sie anschließend die Aktion **Wert setzen** in einer Automation. Das Beispiel sendet den Messwert in °C bei einer Änderung des Sensorwerts und beim Start von Home Assistant. Ersetzen Sie beide Entitäts-IDs durch Ihre eigenen.
 
@@ -390,11 +402,15 @@ entities:
   - climate.exemple_salle_de_bain
 ```
 
+Chaque pièce dont Fonterra indique la température mesurée dispose d’un capteur dédié, par exemple **Salle de bain température ambiante**. Utilisez-le pour vos statistiques et automatisations sans configuration Modbus supplémentaire. Réglez la température de consigne sur le thermostat.
+
 ### Utiliser son propre capteur
 
 1. Dans Fonterra, réglez la source de température de la pièce sur la mesure externe (**Extern gemeten** dans l’interface néerlandaise).
 2. Dans Home Assistant, ouvrez **Configurer**, cochez **Connect Upgrade installé** et enregistrez.
 3. Ouvrez le collecteur dans **Paramètres > Appareils et services > Viega Fonterra Smart**. **Salle de bain entrée de température externe** est directement disponible. Chaque pièce détectée dispose de sa propre entrée.
+
+Choisissez votre propre capteur externe comme source de l’automatisation pour éviter de renvoyer à Fonterra la température qu’il indique.
 
 Testez l’entrée avec une mesure actuelle, puis utilisez l’action `number.set_value` dans une automatisation. L’exemple transmet une température en °C lorsque la valeur du capteur change et au démarrage de Home Assistant. Remplacez les deux identifiants d’entité.
 
@@ -494,11 +510,15 @@ entities:
   - climate.esempio_bagno
 ```
 
+Per ogni stanza di cui Fonterra indica la temperatura misurata è disponibile un sensore dedicato, ad esempio **Bagno temperatura ambiente**. Puoi usarlo per statistiche e automazioni senza ulteriori configurazioni Modbus. Imposta la temperatura desiderata sul termostato.
+
 ### Usare il proprio sensore
 
 1. In Fonterra, seleziona la misurazione esterna come sorgente di temperatura della stanza (**Extern gemeten** nell’interfaccia olandese).
 2. In Home Assistant, apri **Configura**, seleziona **Connect Upgrade installato** e salva.
 3. Apri il collettore da **Impostazioni > Dispositivi e servizi > Viega Fonterra Smart**. **Bagno ingresso temperatura esterna** è subito disponibile. Ogni stanza rilevata ha il proprio ingresso.
+
+Scegli il tuo sensore esterno come sorgente dell’automazione per evitare di rimandare a Fonterra la temperatura che ha comunicato.
 
 Prova l’ingresso con una misurazione attuale e poi usa l’azione `number.set_value` in un’automazione. L’esempio invia la temperatura in °C quando il valore del sensore cambia e all’avvio di Home Assistant. Sostituisci entrambi gli ID delle entità con i tuoi.
 

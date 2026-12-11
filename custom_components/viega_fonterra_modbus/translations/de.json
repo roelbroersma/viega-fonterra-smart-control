@@ -160,6 +160,9 @@
       "flow_temperature": {
         "name": "Vorlauftemperatur"
       },
+      "room_temperature": {
+        "name": "{room} Raumtemperatur"
+      },
       "actuator_return_temperature": {
         "name": "{room} Rücklauftemperatur Stellantrieb {actor}"
       },

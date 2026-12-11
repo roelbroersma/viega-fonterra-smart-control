@@ -160,6 +160,9 @@
       "flow_temperature": {
         "name": "Aanvoertemperatuur"
       },
+      "room_temperature": {
+        "name": "{room} kamertemperatuur"
+      },
       "actuator_return_temperature": {
         "name": "{room} retourtemperatuur actor {actor}"
       },

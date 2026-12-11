@@ -160,6 +160,9 @@
       "flow_temperature": {
         "name": "Température de départ"
       },
+      "room_temperature": {
+        "name": "{room} température ambiante"
+      },
       "actuator_return_temperature": {
         "name": "{room} température de retour de l’actionneur {actor}"
       },

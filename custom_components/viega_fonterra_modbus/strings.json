@@ -160,6 +160,9 @@
       "flow_temperature": {
         "name": "Flow temperature"
       },
+      "room_temperature": {
+        "name": "{room} temperature"
+      },
       "actuator_return_temperature": {
         "name": "{room} actuator {actor} return temperature"
       },

@@ -160,6 +160,9 @@
       "flow_temperature": {
         "name": "Temperatura di mandata"
       },
+      "room_temperature": {
+        "name": "{room} temperatura ambiente"
+      },
       "actuator_return_temperature": {
         "name": "{room} temperatura di ritorno dell’attuatore {actor}"
       },

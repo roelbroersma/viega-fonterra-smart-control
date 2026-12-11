@@ -13,7 +13,7 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.util import dt as dt_util
 
@@ -36,6 +36,7 @@ from .registers import (
     error_code_key,
     resolve_room_number,
     room_actor_numbers,
+    room_registers,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -48,8 +49,9 @@ async def async_setup_entry(
 ) -> None:
     """Create sensors for documented base-unit, room and actuator registers."""
     entities: list[SensorEntity] = []
-    rooms = hass.data.get(DOMAIN, {}).get(entry.entry_id, {}).get("rooms", {})
-    identity = hass.data.get(DOMAIN, {}).get(entry.entry_id, {}).get("identity", {})
+    runtime = hass.data[DOMAIN][entry.entry_id]
+    rooms = runtime["rooms"]
+    identity = runtime.get("identity", {})
 
     entities.extend(
         _identity_entity(entry, key, address, count, text, identity)
@@ -106,6 +108,39 @@ async def async_setup_entry(
     for room_id, room_config in rooms.items():
         registry.add_room(room_id, build_room_entities(entry.entry_id, room_id, room_config))
 
+    # Room discovery tells us which actuators belong together. Only the first
+    # real reading tells us whether the room also has a temperature to show.
+    temperatures = register_platform(hass, entry.entry_id, "room_temperature", async_add_entities)
+    coordinator = runtime["polling"]
+
+    @callback
+    def add_measured_rooms() -> None:
+        # Rediscovery replaces the room map and clears changed rooms from the
+        # registry. The next poll will add their sensors under the new names.
+        samples = coordinator.data or {}
+        for room_id, config in runtime["rooms"].items():
+            if room_id in temperatures.by_room or not isinstance(config, dict):
+                continue
+            number = resolve_room_number(room_id, config)
+            if not number:
+                continue
+            address = room_registers(number)["current_temperature"]
+            values = samples.get(("input", address, 1))
+            if not values or values[0] == ViegaModbusClient.ERROR_SENTINEL:
+                continue
+            sensor = ViegaRoomTemperatureSensor(
+                entry.entry_id,
+                room_id,
+                str(config.get("name", room_id)),
+                number,
+                address,
+                values[0],
+            )
+            temperatures.add_room(room_id, [sensor])
+
+    entry.async_on_unload(coordinator.async_add_listener(add_measured_rooms))
+    add_measured_rooms()
+
     if _LOGGER.isEnabledFor(logging.DEBUG):
         _LOGGER.debug(
             "Entry %s: sensor platform created %d entities: %s",
@@ -117,7 +152,7 @@ async def async_setup_entry(
 
 
 def build_room_entities(entry_id: str, room_id: str, room_config: object) -> list[SensorEntity]:
-    """Build every sensor-platform entity a single room contributes.
+    """Build the room sensors that can be identified before the first poll.
 
     Shared by the initial `async_setup_entry` above and by the explicit
     rediscovery action (`rediscovery.py`, spec.md 16a), which needs to
@@ -275,6 +310,44 @@ class ViegaBaseUnitIdentitySensor(ViegaCoordinatedEntity, SensorEntity, RestoreE
                     issues.async_update_base_unit_error(values[0])
 
         self.last_error_message = ""
+
+    @property
+    def device_info(self):
+        return build_device_info(self.hass, self._entry_id)
+
+
+class ViegaRoomTemperatureSensor(ViegaCoordinatedEntity, SensorEntity):
+    """Report the room reading used by the thermostat, once per room."""
+
+    _attr_has_entity_name = True
+    _attr_translation_key = "room_temperature"
+    _attr_device_class = SensorDeviceClass.TEMPERATURE
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+    _attr_suggested_display_precision = 1
+
+    def __init__(
+        self, entry_id: str, room_id: str, name: str, number: int, address: int, raw: int
+    ) -> None:
+        self._entry_id = entry_id
+        self._address = address
+        self._attr_unique_id = f"{entry_id}_{room_id}_room_temperature"
+        self._attr_translation_placeholders = {"room": name}
+        self._attr_extra_state_attributes = {"room_id": number}
+        self._attr_native_value = raw / 10
+
+    async def async_update(self) -> None:
+        # Read the shared poll only. A missing block leaves the last reading
+        # intact, while an explicit -99 must never enter statistics as -9.9 °C.
+        coordinator = self._coordinator
+        if coordinator is None:
+            return  # The entry was unloaded while this update was queued.
+        samples = coordinator.data or {}
+        values = samples.get(("input", self._address, 1))
+        if not values:
+            return
+        self._attr_available = values[0] != ViegaModbusClient.ERROR_SENTINEL
+        self._attr_native_value = values[0] / 10 if self._attr_available else None
 
     @property
     def device_info(self):
