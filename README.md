@@ -27,7 +27,7 @@ Home Assistant 2026.11.0 of nieuwer. Schakel Modbus TCP in Fonterra in en zorg d
 
 ### Installeren
 
-1. Zoek naar **Viega Fonterra Smart** onder **Instellingen > Marketplace**. Zie je hem nog niet? [Open de integratie via deze link](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roelbroersma&repository=viega-fonterra-smart-control&category=integration). Je kunt de GitHub-repository ook invoeren via **Voeg toe via link**.
+1. Zoek naar **Viega Fonterra Smart** onder **Instellingen > Marketplace**. Zie je hem nog niet? [Open de integratie via deze link](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roelbroersma&repository=viega-fonterra-smart-control&category=integration).
 2. Open **Viega Fonterra Smart** in de Marketplace en kies **Installeren**. Herstart Home Assistant als daarom wordt gevraagd.
 3. Open **Instellingen > Apparaten & diensten** en bevestig de gevonden verdeler. Je kunt **Viega Fonterra Smart** ook toevoegen met het IP-adres of de hostnaam. Elke verdeler krijgt een eigen vermelding.
 
@@ -137,7 +137,7 @@ Home Assistant 2026.11.0 or later. Enable Modbus TCP in Fonterra and make sure H
 
 ### Installation
 
-1. Search for **Viega Fonterra Smart** under **Settings > Marketplace**. If it does not appear, [open the integration from this link](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roelbroersma&repository=viega-fonterra-smart-control&category=integration). You can also enter the GitHub repository under **Settings > Marketplace > Add from link**.
+1. Search for **Viega Fonterra Smart** under **Settings > Marketplace**. If it does not appear, [open the integration from this link](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roelbroersma&repository=viega-fonterra-smart-control&category=integration).
 2. Open **Viega Fonterra Smart** in the Marketplace and choose **Install**. Restart Home Assistant if prompted.
 3. Go to **Settings > Devices & services** and confirm the discovered controller. You can also add **Viega Fonterra Smart** using the IP address or hostname. Each controller has its own entry.
 
@@ -247,7 +247,7 @@ Home Assistant 2026.11.0 oder neuer. Aktivieren Sie Modbus TCP in Fonterra. Home
 
 ### Inbetriebnahme
 
-1. Suchen Sie unter **Einstellungen > Marketplace** nach **Viega Fonterra Smart**. Falls der Eintrag fehlt, [öffnen Sie die Integration über diesen Link](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roelbroersma&repository=viega-fonterra-smart-control&category=integration). Sie können das GitHub-Repository auch unter **Einstellungen > Marketplace > Per Link hinzufügen** eingeben.
+1. Suchen Sie unter **Einstellungen > Marketplace** nach **Viega Fonterra Smart**. Falls der Eintrag fehlt, [öffnen Sie die Integration über diesen Link](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roelbroersma&repository=viega-fonterra-smart-control&category=integration).
 2. Öffnen Sie **Viega Fonterra Smart** im Marketplace und wählen Sie **Installieren**. Starten Sie Home Assistant neu, wenn Sie dazu aufgefordert werden.
 3. Öffnen Sie **Einstellungen > Geräte & Dienste** und bestätigen Sie den gefundenen Verteiler. Sie können **Viega Fonterra Smart** auch über IP-Adresse oder Hostnamen hinzufügen. Jeder Verteiler erhält einen eigenen Eintrag.
 
@@ -357,7 +357,7 @@ Home Assistant 2026.11.0 ou version ultérieure. Activez Modbus TCP dans Fonterr
 
 ### Installer Viega Fonterra
 
-1. Cherchez **Viega Fonterra Smart** dans **Paramètres > Marketplace** ou [ouvrez l’intégration dans Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roelbroersma&repository=viega-fonterra-smart-control&category=integration). Vous pouvez aussi ajouter le lien du dépôt GitHub dans Marketplace.
+1. Cherchez **Viega Fonterra Smart** dans **Paramètres > Marketplace** ou [ouvrez l’intégration dans Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roelbroersma&repository=viega-fonterra-smart-control&category=integration).
 2. Sélectionnez **Installer**, puis redémarrez Home Assistant si nécessaire.
 3. Ouvrez **Paramètres > Appareils et services** et confirmez le collecteur détecté. Vous pouvez aussi ajouter **Viega Fonterra Smart** avec son adresse IP ou son nom d’hôte. Chaque collecteur a sa propre entrée.
 
@@ -461,7 +461,7 @@ Home Assistant 2026.11.0 o successivo. Abilita Modbus TCP in Fonterra. Home Assi
 
 ### Installare Viega Fonterra
 
-1. Cerca **Viega Fonterra Smart** in **Impostazioni > Marketplace** oppure [apri l’integrazione nel Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roelbroersma&repository=viega-fonterra-smart-control&category=integration). Puoi anche aggiungere il link al repository GitHub nel Marketplace.
+1. Cerca **Viega Fonterra Smart** in **Impostazioni > Marketplace** oppure [apri l’integrazione nel Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roelbroersma&repository=viega-fonterra-smart-control&category=integration).
 2. Seleziona **Installa** e riavvia Home Assistant se richiesto.
 3. Apri **Impostazioni > Dispositivi e servizi** e conferma il collettore rilevato. Puoi anche aggiungere **Viega Fonterra Smart** tramite indirizzo IP o nome host. Ogni collettore ha la propria voce.
 
